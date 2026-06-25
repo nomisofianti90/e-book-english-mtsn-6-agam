@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2: Expression of Suggestion | English Worksheet Grade 9</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0a1929; --secondary: #1e3a5f; --gold: #c9a961;
+            --gold-light: #e8d5a0; --gold-dark: #a8884a; --accent: #2d5a87;
+            --light: #faf8f3; --cream: #f5f0e6; --dark: #0f172a;
+            --text: #1a2332; --muted: #64748b;
+            --gradient-luxury: linear-gradient(135deg, #0a1929 0%, #1e3a5f 45%, #2d5a87 100%);
+            --gradient-gold: linear-gradient(135deg, #c9a961 0%, #e8d5a0 50%, #a8884a 100%);
+            --shadow-soft: 0 4px 20px rgba(10, 25, 41, 0.08);
+            --shadow-medium: 0 10px 40px rgba(10, 25, 41, 0.12);
+            --shadow-luxury: 0 20px 60px rgba(10, 25, 41, 0.15);
+            --shadow-gold: 0 10px 40px rgba(201, 169, 97, 0.25);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(250, 248, 243, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(201, 169, 97, 0.2); z-index: 1000; padding: 1.25rem 0; }
+        .nav-container { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 0.75rem; }
+        .logo::before { content: ''; display: inline-block; width: 32px; height: 32px; background: var(--gradient-gold); border-radius: 50%; box-shadow: var(--shadow-gold); }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem; letter-spacing: 0.5px; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--gold-dark); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Chapter Header */
+        .chapter-header { background: var(--gradient-luxury); color: white; padding: 8rem 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+        .chapter-header::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(201, 169, 97, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(201, 169, 97, 0.1) 0%, transparent 50%); }
+        .chapter-header-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--gold); text-decoration: none; font-weight: 600; margin-bottom: 2rem; transition: all 0.3s; }
+        .back-link:hover { transform: translateX(-5px); color: var(--gold-light); }
+        .chapter-badge { display: inline-block; background: rgba(201, 169, 97, 0.15); border: 1.5px solid var(--gold); padding: 0.6rem 1.8rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; margin-bottom: 2rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); }
+        .chapter-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem; line-height: 1.15; }
+        .chapter-header h1 .gold-text { background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-style: italic; }
+        .chapter-subtitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2vw, 1.3rem); opacity: 0.9; margin-bottom: 2rem; font-style: italic; }
+        .author-info { font-size: 0.95rem; opacity: 0.9; }
+
+        /* Main Content */
+        .chapter-content { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; }
+        .section { margin-bottom: 4rem; background: white; padding: 3rem; border-radius: 18px; box-shadow: var(--shadow-soft); border: 1px solid rgba(201, 169, 97, 0.1); }
+        .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gold); }
+        .section-icon { font-size: 2rem; }
+        .section h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--primary); }
+        .section p { margin-bottom: 1.5rem; text-align: justify; }
+
+        /* Definition Box */
+        .definition-box { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-left: 4px solid var(--gold); padding: 2rem; border-radius: 12px; margin: 2rem 0; }
+        .definition-box h3 { color: var(--primary); font-family: 'Playfair Display', serif; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+
+        /* Feature Grid */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .feature-card { background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(201, 169, 97, 0.2); transition: all 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-medium); }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .feature-card h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 0.75rem; font-family: 'Playfair Display', serif; }
+
+        /* Dialogue Box */
+        .dialogue-container { background: var(--light); border-radius: 16px; padding: 2rem; margin: 2rem 0; border: 1px solid rgba(201, 169, 97, 0.2); }
+        .dialogue-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        .dialogue-line { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-start; }
+        .speaker { min-width: 100px; font-weight: 700; color: var(--secondary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; padding-top: 0.25rem; }
+        .speech { flex: 1; background: white; padding: 1rem 1.25rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); position: relative; line-height: 1.6; }
+        .speech strong { color: var(--gold-dark); font-weight: 700; }
+        .dialogue-context { font-size: 0.85rem; color: var(--muted); font-style: italic; margin-bottom: 1rem; padding-left: 116px; }
+        .expression-highlight { background: rgba(201, 169, 97, 0.15); padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 600; color: var(--primary); }
+
+        /* Quran Verse */
+        .quran-verse { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-right: 4px solid var(--gold); padding: 2rem; border-radius: 12px; margin: 2rem 0; text-align: center; font-family: 'Playfair Display', serif; font-style: italic; }
+        .quran-reference { margin-top: 1rem; font-weight: 600; color: var(--primary); font-style: normal; }
+
+        /* Video Section */
+        .video-section { background: var(--dark); color: white; padding: 2rem; border-radius: 12px; margin: 2rem 0; text-align: center; }
+        .video-button { display: inline-flex; align-items: center; gap: 1rem; background: var(--gradient-gold); color: var(--primary); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; margin-top: 1rem; transition: all 0.3s; cursor: pointer; border: none; font-size: 1rem; }
+        .video-button:hover { transform: scale(1.05); box-shadow: var(--shadow-gold); }
+
+        /* Comparison Table */
+        .comparison-table { width: 100%; overflow-x: auto; margin: 2rem 0; }
+        .comparison-table table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .comparison-table th { background: var(--gradient-luxury); color: white; padding: 1rem; text-align: left; font-weight: 600; }
+        .comparison-table td { padding: 1rem; border-bottom: 1px solid rgba(10, 25, 41, 0.1); }
+        .comparison-table tr:nth-child(even) { background: #f8f9fa; }
+
+        /* Keywords */
+        .keywords-section { background: var(--gradient-luxury); color: white; padding: 3rem 2rem; border-radius: 18px; margin: 3rem 0; text-align: center; }
+        .keywords-section h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .keywords-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+        .keyword-tag { background: rgba(201, 169, 97, 0.2); border: 1.5px solid var(--gold); padding: 0.5rem 1.25rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500; }
+
+        /* Test CTA */
+        .test-cta { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 3rem 2rem; border-radius: 18px; text-align: center; margin: 3rem 0; border: 2px solid var(--gold); }
+        .test-cta h3 { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--primary); margin-bottom: 1rem; }
+        .test-button { display: inline-block; background: var(--gradient-luxury); color: white; padding: 1.25rem 3rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; margin-top: 1.5rem; transition: all 0.3s; box-shadow: var(--shadow-medium); }
+        .test-button:hover { transform: translateY(-3px); box-shadow: var(--shadow-luxury); }
+
+        /* Chapter Navigation */
+        .chapter-nav { display: flex; justify-content: space-between; gap: 2rem; margin-top: 4rem; padding-top: 2rem; border-top: 2px solid rgba(201, 169, 97, 0.2); }
+        .nav-button { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 2rem; background: white; border: 2px solid var(--primary); color: var(--primary); text-decoration: none; border-radius: 12px; font-weight: 600; transition: all 0.3s; }
+        .nav-button:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .nav-button.next { background: var(--gradient-luxury); border-color: transparent; color: white; margin-left: auto; }
+
+        /* Footer */
+        footer { background: var(--primary); color: white; text-align: center; padding: 3rem 2rem; margin-top: 4rem; position: relative; }
+        footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-gold); }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .footer-info { font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.5rem; }
+        .footer-email { color: var(--gold-light); text-decoration: none; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(10, 25, 41, 0.85); backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center; padding: 2rem; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 3rem; border-radius: 24px; max-width: 600px; width: 100%; text-align: center; position: relative; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; width: 36px; height: 36px; background: var(--light); border: none; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .section { padding: 2rem 1.5rem; }
+            .chapter-nav { flex-direction: column; }
+            .nav-button.next { margin-left: 0; }
+            .dialogue-line { flex-direction: column; gap: 0.25rem; }
+            .speaker { min-width: auto; }
+            .dialogue-context { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">NS · WORKSHEET</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="1.html">Bab 1</a></li>
+                <li><a href="index.html#chapters">Daftar Bab</a></li>
+                <li><a href="index.html#about">Penulis</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Chapter Header -->
+    <header class="chapter-header">
+        <div class="chapter-header-content">
+            <a href="index.html" class="back-link">← Daftar Isi</a>
+            <div class="chapter-badge">ENGLISH WORKSHOP · GRADE 9 SEMESTER 1</div>
+            <h1>Bab 02 · <span class="gold-text">Expression of Suggestion</span></h1>
+            <p class="chapter-subtitle">
+                Mengungkapkan Saran, Masukan, dan Rekomendasi dalam Bahasa Inggris<br>
+                Seni memberikan masukan yang santun, empatik, dan solutif — mencerminkan adab komunikasi yang matang dan peduli terhadap sesama.
+            </p>
+            <p class="author-info">Nomi Sofianti, S.S · MTsN 6 Agam</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="chapter-content">
+        <!-- Section A -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">📚</span>
+                <h2>A. Pengertian Expression of Suggestion</h2>
+            </div>
+            <p>Dalam komunikasi sehari-hari, kita sering menemui situasi di mana orang lain membutuhkan masukan, ide, atau arahan untuk menyelesaikan masalah. Di sinilah <strong>Expression of Suggestion</strong> berperan. Ekspresi ini digunakan untuk memberikan saran, usulan, atau rekomendasi kepada seseorang secara sopan dan konstruktif.</p>
+            <p>Perlu dipahami bahwa <em>suggestion</em> (saran) memiliki nuansa yang lebih lembut dibandingkan <em>advice</em> (nasihat) atau <em>command</em> (perintah). Saran bersifat opsional — penerima bebas untuk menerima atau menolaknya tanpa paksaan.</p>
+
+            <div class="definition-box">
+                <h3> Definition</h3>
+                <p><strong>Expression of Suggestion</strong> is a sentence or phrase used to give an idea, plan, or recommendation to someone about what they should do in a particular situation. It aims to help others make better decisions or solve problems politely.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Suggestion (Saran)</h3>
+                    <p>Usulan ide atau rencana. <em>"How about going to the library?"</em></p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Advice (Nasihat)</h3>
+                    <p>Masukan berdasarkan pengalaman/keahlian. <em>"You should see a doctor."</em></p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Recommendation (Rekomendasi)</h3>
+                    <p>Usulan resmi atau spesifik. <em>"I recommend this book to you."</em></p>
+                </div>
+            </div>
+
+            <div class="video-section">
+                <h3> Video Pembelajaran</h3>
+                <p>Pemahaman Visual tentang Expression of Suggestion</p>
+                <button class="video-button" onclick="openVideoModal()">▶ Tampilkan Video: Pengantar Suggestion</button>
+            </div>
+        </section>
+
+        <!-- Section B -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🎯</span>
+                <h2>B. Hakikat dan Fungsi Sosial</h2>
+            </div>
+            <p>Memberikan saran bukan sekadar aktivitas linguistik, melainkan bentuk kepedulian sosial (<em>social care</em>). Dalam perspektif komunikasi, saran yang baik harus memperhatikan tiga hal: <strong>konteks</strong> (situasi), <strong>relasi</strong> (kedekatan dengan lawan bicara), dan <strong>kesantunan</strong> (politeness).</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Fungsi Sosial</h3>
+                    <p>Membantu orang lain menemukan solusi, menunjukkan empati, dan memperkuat ikatan sosial.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>Fungsi Pragmatik</h3>
+                    <p>Menyampaikan ide tanpa terdengar menggurui atau memaksa, menjaga perasaan lawan bicara.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Fungsi Kognitif</h3>
+                    <p>Merangsang berpikir kritis dan membuka perspektif baru bagi penerima saran.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🕌</div>
+                    <h3>Dimensi Spiritual</h3>
+                    <p>Mewujudkan sikap saling menasihati (<em>at-tawasau bil haqq</em>) sebagai cerminan keimanan.</p>
+                </div>
+            </div>
+
+            <div class="quran-verse">
+                <p>"وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"</p>
+                <p>"Dan saling menasihati dalam kebenaran dan saling menasihati dalam kesabaran."</p>
+                <p class="quran-reference">— QS. Al-Asr [103]: 3</p>
+            </div>
+
+            <div class="video-section">
+                <button class="video-button" onclick="openVideoModal()">▶ Tampilkan Video: Hakikat & Fungsi</button>
+            </div>
+        </section>
+
+        <!-- Section C -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">📐</span>
+                <h2>C. Rumus dan Pola Kalimat</h2>
+            </div>
+            <p>Untuk memberikan saran dalam bahasa Inggris, terdapat berbagai pola kalimat yang dapat digunakan, mulai dari yang informal hingga formal. Berikut adalah rumus-rumus utamanya:</p>
+
+            <div class="definition-box">
+                <h3>1. Using "Should" / "Ought to" (Seharusnya)</h3>
+                <p><strong>Rumus:</strong> Subject + should/ought to + Verb 1<br>
+                <strong>Contoh:</strong> You <span class="expression-highlight">should</span> drink more water. / She <span class="expression-highlight">ought to</span> apologize to him.</p>
+            </div>
+
+            <div class="definition-box">
+                <h3>2. Using "Had better" (Lebih baik / Sebaiknya)</h3>
+                <p><strong>Rumus:</strong> Subject + had better + Verb 1<br>
+                <strong>Contoh:</strong> You <span class="expression-highlight">had better</span> finish your homework now. (Menyiratkan urgensi/konsekuensi jika tidak dilakukan).</p>
+            </div>
+
+            <div class="definition-box">
+                <h3>3. Using "Why don't you...?" (Mengapa kamu tidak...?)</h3>
+                <p><strong>Rumus:</strong> Why don't + Subject + Verb 1?<br>
+                <strong>Contoh:</strong> <span class="expression-highlight">Why don't you</span> join the English club?</p>
+            </div>
+
+            <div class="definition-box">
+                <h3>4. Using "How about / What about + V-ing?" (Bagaimana jika...?)</h3>
+                <p><strong>Rumus:</strong> How about/What about + Verb-ing + ...?<br>
+                <strong>Contoh:</strong> <span class="expression-highlight">How about</span> going to the beach this weekend?</p>
+            </div>
+
+            <div class="definition-box">
+                <h3>5. Using "Let's..." (Mari kita...)</h3>
+                <p><strong>Rumus:</strong> Let's + Verb 1<br>
+                <strong>Contoh:</strong> <span class="expression-highlight">Let's</span> study together for the exam.</p>
+            </div>
+
+            <div class="definition-box">
+                <h3>6. Using "I suggest/recommend that..." (Saya menyarankan...)</h3>
+                <p><strong>Rumus:</strong> I suggest/recommend + that + Subject + (should) + Verb 1<br>
+                <strong>Contoh:</strong> I <span class="expression-highlight">suggest that</span> you (should) read this book.</p>
+            </div>
+
+            <div class="video-section">
+                <button class="video-button" onclick="openVideoModal()">▶ Tampilkan Video: Rumus & Pola Kalimat</button>
+            </div>
+        </section>
+
+        <!-- Section D: Dialogues -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">💬</span>
+                <h2>D. Contoh Penggunaan dalam Dialog</h2>
+            </div>
+            <p>Memahami rumus saja tidak cukup. Kita perlu melihat bagaimana ekspresi ini digunakan dalam konteks percakapan nyata. Berikut adalah tiga contoh dialog dengan tingkat formalitas yang berbeda.</p>
+
+            <!-- Dialogue 1 -->
+            <div class="dialogue-container">
+                <div class="dialogue-title"> Dialogue 1: Casual Suggestion (Antar Teman)</div>
+                <p class="dialogue-context">Context: Rina looks very tired and stressed because of her upcoming exam.</p>
+                
+                <div class="dialogue-line">
+                    <div class="speaker">Rina:</div>
+                    <div class="speech">I'm so stressed about the math exam tomorrow. I don't think I'm ready.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Dewi:</div>
+                    <div class="speech"><strong>Why don't you</strong> take a short break first? You look exhausted.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Rina:</div>
+                    <div class="speech">Maybe you're right. But I still have three chapters to review.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Dewi:</div>
+                    <div class="speech"><strong>How about</strong> studying together tonight? I can help you with the difficult formulas.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Rina:</div>
+                    <div class="speech"><strong>That's a great idea!</strong> Thank you, Dewi. <strong>Let's</strong> meet at the library at 7 PM.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Dewi:</div>
+                    <div class="speech">Deal! And you <strong>should</strong> drink some warm milk before bed to help you sleep.</div>
+                </div>
+            </div>
+
+            <!-- Dialogue 2 -->
+            <div class="dialogue-container">
+                <div class="dialogue-title">💬 Dialogue 2: Formal Suggestion (Guru dan Murid)</div>
+                <p class="dialogue-context">Context: Mr. Andi is giving advice to his student, Bayu, about his poor English pronunciation.</p>
+
+                <div class="dialogue-line">
+                    <div class="speaker">Mr. Andi:</div>
+                    <div class="speech">Bayu, I've noticed that you're still struggling with your English pronunciation.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Bayu:</div>
+                    <div class="speech">Yes, Sir. I feel shy when I have to speak in front of the class. What should I do?</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Mr. Andi:</div>
+                    <div class="speech">I <strong>recommend that</strong> you practice speaking in front of a mirror every day for 15 minutes.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Bayu:</div>
+                    <div class="speech">I see, Sir. Is there anything else I can do?</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Mr. Andi:</div>
+                    <div class="speech">You <strong>had better</strong> listen to English podcasts and try to imitate the speakers. It really helps.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Bayu:</div>
+                    <div class="speech">Thank you for the suggestion, Sir. I will try my best.</div>
+                </div>
+            </div>
+
+            <!-- Dialogue 3 -->
+            <div class="dialogue-container">
+                <div class="dialogue-title">💬 Dialogue 3: Rejecting & Accepting Suggestion (Menolak & Menerima Saran)</div>
+                <p class="dialogue-context">Context: Tom and Jerry are discussing plans for the holiday.</p>
+
+                <div class="dialogue-line">
+                    <div class="speaker">Tom:</div>
+                    <div class="speech">The holiday is coming! <strong>How about</strong> going to the mountain?</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Jerry:</div>
+                    <div class="speech">I'm not sure about that. It's going to be very cold. <strong>I suggest</strong> we go to the beach instead.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Tom:</div>
+                    <div class="speech"><strong>I don't think that's a good idea.</strong> The beach will be too crowded during the holiday.</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Jerry:</div>
+                    <div class="speech">You're right. <strong>What if</strong> we visit the new museum in the city center?</div>
+                </div>
+                <div class="dialogue-line">
+                    <div class="speaker">Tom:</div>
+                    <div class="speech"><strong>That sounds like a perfect plan!</strong> <strong>Let's</strong> book the tickets online.</div>
+                </div>
+            </div>
+
+            <div class="definition-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left-color: var(--gold-dark);">
+                <h3>💡 Key Expressions for Responding</h3>
+                <p><strong>Accepting (Menerima):</strong> That's a great idea! / That sounds perfect! / I think that's a good suggestion. / Let's do that!<br>
+                <strong>Rejecting (Menolak dengan sopan):</strong> I'm not sure about that. / I don't think that's a good idea. / That might not work because... / What if we... instead?</p>
+            </div>
+
+            <div class="video-section">
+                <button class="video-button" onclick="openVideoModal()">▶ Tampilkan Video: Practice Dialogues</button>
+            </div>
+        </section>
+
+        <!-- Section E -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🔬</span>
+                <h2>E. Ruang Lingkup Pembahasan</h2>
+            </div>
+            <p>Penguasaan Expression of Suggestion mencakup empat keterampilan berbahasa utama yang saling terintegrasi:</p>
+            <div class="feature-grid">
+                <div class="feature-card"><div class="feature-icon">👂</div><h3>Listening (Menyimak)</h3><p>Mengidentifikasi ungkapan saran dalam percakapan lisan, podcast, atau video.</p></div>
+                <div class="feature-card"><div class="feature-icon">🗣️</div><h3>Speaking (Berbicara)</h3><p>Praktik mengucapkan saran dengan intonasi dan kesantunan yang tepat.</p></div>
+                <div class="feature-card"><div class="feature-icon">📖</div><h3>Reading (Membaca)</h3><p>Memahami teks prosedur, artikel, atau cerita yang mengandung unsur saran.</p></div>
+                <div class="feature-card"><div class="feature-icon">✍️</div><h3>Writing (Menulis)</h3><p>Menulis surat saran, email rekomendasi, atau teks editorial.</p></div>
+            </div>
+            <div class="video-section">
+                <button class="video-button" onclick="openVideoModal()">▶ Tampilkan Video: Ruang Lingkup</button>
+            </div>
+        </section>
+
+        <!-- Section F -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">🌟</span>
+                <h2>F. Fungsi dan Contoh Kontekstual</h2>
+            </div>
+            <p>Expression of suggestion dapat digunakan dalam berbagai konteks kehidupan. Berikut adalah contoh penerapannya:</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <h3>Kesehatan</h3>
+                    <p><em>"You had better stop smoking if you want to recover quickly."</em><br>(Saran dari dokter kepada pasien).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Pendidikan</h3>
+                    <p><em>"I suggest that you create a study schedule to manage your time."</em><br>(Saran guru/mentor kepada siswa).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Lingkungan</h3>
+                    <p><em>"Why don't we start using reusable bags to reduce plastic waste?"</em><br>(Saran dalam kampanye lingkungan).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Profesional</h3>
+                    <p><em>"I recommend implementing a new strategy to improve our sales."</em><br>(Saran dalam rapat bisnis).</p>
+                </div>
+            </div>
+            <div class="video-section">
+                <button class="video-button" onclick="openVideoModal()">▶ Tampilkan Video: Fungsi Kontekstual</button>
+            </div>
+        </section>
+
+        <!-- Section G -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon">⚖️</span>
+                <h2>G. Perbandingan Perspektif Umum dan Islam</h2>
+            </div>
+            <p>Berikut adalah perbandingan mendasar antara perspektif umum (komunikasi modern) dan perspektif Islam dalam memandang aktivitas memberikan saran.</p>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr><th>Aspek</th><th>Perspektif Umum (Komunikasi)</th><th>Perspektif Islam</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Tujuan</strong></td><td>Menyelesaikan masalah, meningkatkan kinerja, atau membantu orang lain</td><td>Wujud <em>Nasihah</em> (ketulusan) dan implementasi <em>Amar Ma'ruf Nahi Munkar</em></td></tr>
+                        <tr><td><strong>Dasar Etika</strong></td><td>Politeness theory, empati, dan profesionalisme</td><td>Adab Islam: lemah lembut (<em>qaulan layyinan</em>), privasi, dan niat ikhlas</td></tr>
+                        <tr><td><strong>Sifat Saran</strong></td><td>Opsional, berdasarkan logika dan pengalaman</td><td>Kewajiban kolektif (<em>fardhu kifayah</em>) dalam kebenaran dan kesabaran</td></tr>
+                        <tr><td><strong>Cara Menyampaikan</strong></td><td>Direct vs Indirect speech, formal vs informal</td><td>Secara pribadi (tidak di depan umum), dengan hikmah dan pelajaran yang baik</td></tr>
+                        <tr><td><strong>Tujuan Akhir</strong></td><td>Solusi duniawi dan efisiensi</td><td>Kemaslahatan dunia-akhirat dan ridha Allah SWT</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="quran-verse">
+                <p>"ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ"</p>
+                <p>"Serulah (manusia) kepada jalan Tuhan-mu dengan hikmah dan pelajaran yang baik."</p>
+                <p class="quran-reference">— QS. An-Nahl [16]: 125</p>
+            </div>
+            <div class="video-section">
+                <button class="video-button" onclick="openVideoModal()">▶ Tampilkan Video: Perspektif Islam</button>
+            </div>
+        </section>
+
+        <!-- Section H -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-icon"></span>
+                <h2>H. Urgensi Mempelajari Expression of Suggestion</h2>
+            </div>
+            <p>Di era globalisasi, kemampuan memberikan dan menerima saran dalam bahasa Inggris menjadi sangat krusial karena beberapa alasan:</p>
+            <div class="feature-grid">
+                <div class="feature-card"><div class="feature-icon">🌐</div><h3>Kolaborasi Global</h3><p>Esensial untuk bekerja dalam tim internasional, rapat lintas budaya, dan proyek kolaboratif.</p></div>
+                <div class="feature-card"><div class="feature-icon">🧠</div><h3>Critical Thinking</h3><p>Melatih kemampuan analitis untuk mengevaluasi masalah dan merumuskan solusi yang logis.</p></div>
+                <div class="feature-card"><div class="feature-icon">🤝</div><h3>Soft Skills</h3><p>Menjadi pribadi yang solutif, empatik, dan disukai dalam lingkungan sosial maupun profesional.</p></div>
+                <div class="feature-card"><div class="feature-icon">🎯</div><h3>Ujian & Akademik</h3><p>Materi wajib dalam UN, Cambridge English, IELTS, dan TOEFL (terutama bagian Speaking & Writing).</p></div>
+                <div class="feature-card"><div class="feature-icon"></div><h3>Dakwah Bil Lisan</h3><p>Kemampuan menasihati saudara seiman dalam bahasa internasional sebagai bentuk dakwah.</p></div>
+                <div class="feature-card"><div class="feature-icon"></div><h3>Kepemimpinan</h3><p>Seorang pemimpin yang baik harus mampu memberikan arahan dan masukan yang membangun.</p></div>
+            </div>
+            <div class="video-section">
+                <button class="video-button" onclick="openVideoModal()">▶ Tampilkan Video: Urgensi Mempelajari</button>
+            </div>
+        </section>
+
+        <!-- Keywords Section -->
+        <section class="keywords-section">
+            <h3>◆ Kata Kunci Bab Ini</h3>
+            <div class="keywords-list">
+                <span class="keyword-tag">Suggestion</span>
+                <span class="keyword-tag">Advice</span>
+                <span class="keyword-tag">Recommendation</span>
+                <span class="keyword-tag">Should</span>
+                <span class="keyword-tag">Had better</span>
+                <span class="keyword-tag">Why don't you</span>
+                <span class="keyword-tag">How about</span>
+                <span class="keyword-tag">Let's</span>
+                <span class="keyword-tag">Politeness</span>
+                <span class="keyword-tag">Nasihah</span>
+                <span class="keyword-tag">Syura</span>
+                <span class="keyword-tag">Empathy</span>
+            </div>
+            <div style="font-family: 'Playfair Display', serif; font-style: italic; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(201, 169, 97, 0.3);">
+                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">"الدين النصيحة"</p>
+                <p>"Agama itu adalah nasihat (kebaikan)."</p>
+                <p style="margin-top: 0.5rem; font-weight: 600;">— HR. Muslim</p>
+            </div>
+        </section>
+
+        <!-- Test CTA -->
+        <section class="test-cta">
+            <h3>📝 Uji Pemahaman Anda</h3>
+            <p>Setelah mempelajari Bab 2, ukur pemahaman Anda melalui uji formatif yang telah disiapkan.<br>Jawab 10 pertanyaan pilihan ganda dan 3 soal essay.</p>
+            <a href="uji-formatif-2.html" class="test-button">📝 Ikuti Uji Formatif Bab 2 →</a>
+        </section>
+
+        <!-- Chapter Navigation -->
+        <div class="chapter-nav">
+            <a href="1.html" class="nav-button">
+                <span>←</span>
+                <span>Bab 1: Hope, Wish and Pray</span>
+            </a>
+            <a href="3.html" class="nav-button next">
+                <span>Selanjutnya →</span>
+                <span>Bab 3: The Use of Modal</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeVideoModal()">✕</button>
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary); margin-bottom: 1rem;">🎬 Video Pembelajaran</h2>
+            <p style="margin-bottom: 2rem; color: var(--muted);">Video pembelajaran akan segera tersedia. Hubungi penulis untuk akses konten video lengkap.</p>
+            <button class="video-button" onclick="closeVideoModal()">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">N · SOFIANTI</div>
+        <p class="footer-info">© 2026 · Nomi Sofianti, S.S.<br>Jurusan Bahasa Inggris · MTsN 6 Agam<br>Hak Cipta Dilindungi Undang-Undang</p>
+        <p class="footer-info">Email: <a href="mailto:nomisofianti90@gmail.com" class="footer-email">nomisofianti90@gmail.com</a></p>
+    </footer>
+
+    <script>
+        function openVideoModal() { document.getElementById('videoModal').classList.add('active'); }
+        function closeVideoModal() { document.getElementById('videoModal').classList.remove('active'); }
+        document.getElementById('videoModal').addEventListener('click', function(e) { if (e.target === this) closeVideoModal(); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeVideoModal(); });
+    </script>
+</body>
+</html>

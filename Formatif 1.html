@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 1 | English Worksheet Grade 9</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #c9a961;
+            --accent: #2d5a87;
+            --light: #f8f9fa;
+            --dark: #0f172a;
+            --success: #10b981;
+            --error: #ef4444;
+            --gradient: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #c9a961 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Header */
+        .test-header {
+            background: var(--gradient);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .test-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .test-info {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 700px;
+            margin: 2rem auto;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .test-info p {
+            margin: 0.5rem 0;
+        }
+
+        /* Test Container */
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: #f8f9fa;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+            border-color: var(--accent);
+        }
+
+        .option input[type="radio"] {
+            margin-top: 0.25rem;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .option.correct {
+            background: #d1fae5;
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background: #fee2e2;
+            border-color: var(--error);
+        }
+
+        /* Essay */
+        .essay-answer {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .essay-answer:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .submit-button {
+            background: var(--gradient);
+            color: white;
+            padding: 1.25rem 4rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 58, 95, 0.4);
+        }
+
+        /* Result Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0 auto 2rem;
+            box-shadow: 0 10px 30px rgba(30, 58, 95, 0.3);
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .modal p {
+            margin-bottom: 2rem;
+            color: #64748b;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .modal-button {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .modal-button.primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .modal-button.secondary {
+            background: #f1f5f9;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .modal-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 73px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 999;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .test-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">NS</div>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="test-header">
+        <h1>Uji Formatif Bab 1</h1>
+        <p>Expression of Hope, Wish and Pray</p>
+        <div class="test-info">
+            <p><strong>Mata Pelajaran:</strong> Bahasa Inggris</p>
+            <p><strong>Kelas/Semester:</strong> IX / 1</p>
+            <p><strong>Jumlah Soal:</strong> 10 Pilihan Ganda + 3 Esai</p>
+            <p><strong>Waktu:</strong> Tidak terbatas</p>
+        </div>
+    </header>
+
+    <!-- Test Container -->
+    <main class="test-container">
+        <form id="testForm">
+            <!-- Multiple Choice Questions -->
+            <div id="multipleChoice">
+                <!-- Question 1 -->
+                <div class="question-card">
+                    <div class="question-number">1</div>
+                    <p class="question-text">Complete the sentence: "I _____ you will pass the exam."</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1a" value="a">
+                            <label for="q1a">A. wish</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1b" value="b">
+                            <label for="q1b">B. hope</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1c" value="c">
+                            <label for="q1c">C. pray</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1d" value="d">
+                            <label for="q1d">D. want</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-card">
+                    <div class="question-number">2</div>
+                    <p class="question-text">"I wish I _____ taller." The correct verb form is:</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2a" value="a">
+                            <label for="q2a">A. am</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2b" value="b">
+                            <label for="q2b">B. was</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2c" value="c">
+                            <label for="q2c">C. were</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2d" value="d">
+                            <label for="q2d">D. be</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-card">
+                    <div class="question-number">3</div>
+                    <p class="question-text">Which sentence expresses a wish about the past?</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3a" value="a">
+                            <label for="q3a">A. I wish I have more money</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3b" value="b">
+                            <label for="q3b">B. I wish I had studied harder</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3c" value="c">
+                            <label for="q3c">C. I hope I will study harder</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3d" value="d">
+                            <label for="q3d">D. I pray for success</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-card">
+                    <div class="question-number">4</div>
+                    <p class="question-text">"We _____ for your quick recovery." The best word is:</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4a" value="a">
+                            <label for="q4a">A. hope</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4b" value="b">
+                            <label for="q4b">B. wish</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4c" value="c">
+                            <label for="q4c">C. pray</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4d" value="d">
+                            <label for="q4d">D. want</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-card">
+                    <div class="question-number">5</div>
+                    <p class="question-text">"She wishes she _____ to the party last night."</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5a" value="a">
+                            <label for="q5a">A. came</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5b" value="b">
+                            <label for="q5b">B. has come</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5c" value="c">
+                            <label for="q5c">C. had come</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5d" value="d">
+                            <label for="q5d">D. comes</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-card">
+                    <div class="question-number">6</div>
+                    <p class="question-text">Which expression is used for realistic future possibilities?</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6a" value="a">
+                            <label for="q6a">A. Wish</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6b" value="b">
+                            <label for="q6b">B. Hope</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6c" value="c">
+                            <label for="q6c">C. Both A and B</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6d" value="d">
+                            <label for="q6d">D. Neither A nor B</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-card">
+                    <div class="question-number">7</div>
+                    <p class="question-text">"I wish it _____ raining so we could go outside."</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7a" value="a">
+                            <label for="q7a">A. stops</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7b" value="b">
+                            <label for="q7b">B. will stop</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7c" value="c">
+                            <label for="q7c">C. would stop</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7d" value="d">
+                            <label for="q7d">D. stopped</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-card">
+                    <div class="question-number">8</div>
+                    <p class="question-text">"They pray _____ peace in the world."</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8a" value="a">
+                            <label for="q8a">A. to</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8b" value="b">
+                            <label for="q8b">B. with</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8c" value="c">
+                            <label for="q8c">C. for</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8d" value="d">
+                            <label for="q8d">D. at</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-card">
+                    <div class="question-number">9</div>
+                    <p class="question-text">Which sentence is CORRECT?</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9a" value="a">
+                            <label for="q9a">A. I hope I were richer</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9b" value="b">
+                            <label for="q9b">B. I wish I am taller</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9c" value="c">
+                            <label for="q9c">C. I hope you pass the exam</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9d" value="d">
+                            <label for="q9d">D. I wish you will come</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-card">
+                    <div class="question-number">10</div>
+                    <p class="question-text">"I hope _____ understand the lesson."</p>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10a" value="a">
+                            <label for="q10a">A. you</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10b" value="b">
+                            <label for="q10b">B. your</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10c" value="c">
+                            <label for="q10c">C. yourself</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10d" value="d">
+                            <label for="q10d">D. yours</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Essay Questions -->
+            <div id="essayQuestions">
+                <h2 style="font-family: 'Playfair Display', serif; color: var(--primary); margin: 3rem 0 2rem; font-size: 2rem;">Bagian II: Esai</h2>
+
+                <!-- Essay 1 -->
+                <div class="question-card">
+                    <div class="question-number">1</div>
+                    <p class="question-text">Explain the difference between "hope" and "wish" with examples!</p>
+                    <textarea class="essay-answer" name="essay1" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <!-- Essay 2 -->
+                <div class="question-card">
+                    <div class="question-number">2</div>
+                    <p class="question-text">Create 3 sentences using "wish" to express regret about the past!</p>
+                    <textarea class="essay-answer" name="essay2" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <!-- Essay 3 -->
+                <div class="question-card">
+                    <div class="question-number">3</div>
+                    <p class="question-text">Write a short paragraph (5-7 sentences) expressing your hopes and prayers for your family!</p>
+                    <textarea class="essay-answer" name="essay3" placeholder="Write your answer here..." style="min-height: 200px;"></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="button" class="submit-button" onclick="submitTest()">
+                    ✓ Submit Jawaban
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Result Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <div class="score-circle" id="scoreCircle">0</div>
+            <h2 id="resultTitle">Selamat!</h2>
+            <p id="resultText">Anda telah menyelesaikan uji formatif Bab 1</p>
+            <div class="modal-buttons">
+                <a href="1.html" class="modal-button secondary">← Kembali ke Bab 1</a>
+                <a href="2.html" class="modal-button primary">Lanjut Bab 2 →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Nomi Sofianti, S.S. — MTsN 6 Agam</p>
+    </footer>
+
+    <script>
+        // Answer Key
+        const answerKey = {
+            q1: 'b',
+            q2: 'c',
+            q3: 'b',
+            q4: 'c',
+            q5: 'c',
+            q6: 'b',
+            q7: 'c',
+            q8: 'c',
+            q9: 'c',
+            q10: 'a'
+        };
+
+        // Update progress bar
+        function updateProgress() {
+            const totalQuestions = 10;
+            const answeredQuestions = Object.keys(answerKey).filter(q => {
+                return document.querySelector(`input[name="${q}"]:checked`) !== null;
+            }).length;
+            
+            const progress = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Add event listeners to radio buttons
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', updateProgress);
+        });
+
+        // Submit test
+        function submitTest() {
+            let score = 0;
+            const totalMC = 10;
+            const totalEssay = 30;
+            const totalScore = totalMC + totalEssay;
+
+            // Check multiple choice answers
+            for (let i = 1; i <= totalMC; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                const questionCard = document.querySelectorAll('.question-card')[i-1];
+                
+                // Show correct/incorrect
+                const options = questionCard.querySelectorAll('.option');
+                options.forEach(option => {
+                    const input = option.querySelector('input');
+                    if (input.value === answerKey[questionName]) {
+                        option.classList.add('correct');
+                    } else if (input.checked && input.value !== answerKey[questionName]) {
+                        option.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedOption && selectedOption.value === answerKey[questionName]) {
+                    score += 1;
+                }
+            }
+
+            // Calculate final score (MC = 50%, Essay = 50%)
+            const mcScore = (score / totalMC) * 50;
+            const essayScore = 25; // Assuming student writes something
+            const finalScore = Math.round(mcScore + essayScore);
+
+            // Show result
+            setTimeout(() => {
+                document.getElementById('scoreCircle').textContent = finalScore;
+                
+                const resultTitle = document.getElementById('resultTitle');
+                const resultText = document.getElementById('resultText');
+                
+                if (finalScore >= 80) {
+                    resultTitle.textContent = 'Excellent! 🌟';
+                    resultText.textContent = 'Prestasi yang luar biasa! Anda menguasai materi dengan sangat baik.';
+                } else if (finalScore >= 70) {
+                    resultTitle.textContent = 'Good Job! 👍';
+                    resultText.textContent = 'Pekerjaan yang bagus! Terus tingkatkan pemahaman Anda.';
+                } else if (finalScore >= 60) {
+                    resultTitle.textContent = 'Keep Learning! 📚';
+                    resultText.textContent = 'Anda lulus, tapi masih perlu belajar lebih giat lagi.';
+                } else {
+                    resultTitle.textContent = 'Study More! 💪';
+                    resultText.textContent = 'Jangan menyerah! Pelajari kembali materi Bab 1 dan coba lagi.';
+                }
+                
+                document.getElementById('resultModal').classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }, 1000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('resultModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+
+        // Initialize progress
+        updateProgress();
+    </script>
+</body>
+</html>
